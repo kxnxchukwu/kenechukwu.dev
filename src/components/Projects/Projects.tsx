@@ -3,6 +3,21 @@ import ProjectCard, { Project } from './ProjectCard';
 
 const projects: Project[] = [
   {
+    name: 'Retrace',
+    description:
+      'Windows XP–style paint app with shareable stroke-by-stroke replays and GIF export.',
+    technologies: [
+      'React',
+      'TypeScript',
+      'Redux Toolkit',
+      'Netlify Functions',
+      'MongoDB',
+      'Vitest'
+    ],
+    github: 'https://github.com/kxnxchukwu/retrace',
+    live: 'https://retrace.kenechukwu.dev/'
+  },
+  {
     name: 'TinyHouse',
     description:
       'Booking platform with Stripe payments, GraphQL, Google OAuth and Geolocation API.',
