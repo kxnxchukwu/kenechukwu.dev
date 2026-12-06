@@ -40,13 +40,13 @@ export interface OgCard {
 type Font = Parameters<typeof satori>[1]['fonts'][number];
 
 export async function readPosts(dir: string): Promise<OgPost[]> {
-  const files = (await readdir(dir)).filter((file) => file.endsWith('.md'));
+  const files = (await readdir(dir)).filter((file) => /\.mdx?$/.test(file));
   return Promise.all(
     files.map(async (file) => {
       const source = await readFile(path.join(dir, file), 'utf8');
       const yaml = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)?.[1] ?? '';
       const { title, date, description, tags } = (parse(yaml) ?? {}) as OgPost;
-      const slug = file.slice(0, -'.md'.length);
+      const slug = file.replace(/\.mdx?$/, '');
       return { slug, title, date, description, tags };
     })
   );

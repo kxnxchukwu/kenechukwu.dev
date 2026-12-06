@@ -5,6 +5,8 @@ description: "How splitting a react-dnd v10 → v15 migration out of our React 1
 tags: [react, react-dnd, typescript, refactoring]
 ---
 
+import { TaskBoardDemo } from '../../components/TaskBoard';
+
 *I did this work in August and September 2025, ahead of our React 18 upgrade.*
 
 *The code below is simplified to show the patterns; it isn't our production code.*
@@ -119,6 +121,12 @@ it('cannot drag on mobile', () => {
   expect(buildCellDragSpec({ ...base, isMobile: true }).canDrag()).toBe(false);
 });
 ```
+
+## Try it
+
+Here's a small board built on the same hooks: `useDrag` and `useDrop` for the cards and columns, and `useDragLayer` for the tilted preview that follows your pointer. It's a port of [a Trello-style side project](https://github.com/kxnxchukwu/trello-clone) of mine, moved up to react-dnd 16.
+
+<TaskBoardDemo />
 
 ## The hard part: class to function components
 

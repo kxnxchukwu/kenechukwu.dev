@@ -19,14 +19,17 @@ export interface Post extends Frontmatter {
   Content: ComponentType;
 }
 
-// Posts are Markdown files compiled to React components at build time.
+// Posts are Markdown (.md) or MDX (.mdx, for posts that embed a component)
+// files compiled to React components at build time.
 // The slug is the file name, matching the URLs of the old Gatsby blog.
-const modules = import.meta.glob<PostModule>('./*.md', { eager: true });
+const modules = import.meta.glob<PostModule>('./*.{md,mdx}', {
+  eager: true
+});
 
 export const posts: Post[] = Object.entries(modules)
   .map(([path, { default: Content, frontmatter }]) => ({
     ...frontmatter,
-    slug: path.replace(/^\.\/(.+)\.md$/, '$1'),
+    slug: path.replace(/^\.\/(.+)\.mdx?$/, '$1'),
     Content
   }))
   .sort((a, b) => b.date.localeCompare(a.date));

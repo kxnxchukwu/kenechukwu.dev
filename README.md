@@ -36,6 +36,8 @@ tags: [react, typescript] # optional; each links to /writing/tags/<tag>
 ## First section
 ```
 
+To put a React component in a post, name the file `.mdx` instead and import it below the frontmatter, as `react-dnd-before-react-18.mdx` does with the task board demo. In MDX, `{` and `<` in prose start JavaScript and JSX, so put them in backticks.
+
 The writing link and pages only appear while there is at least one post. Code blocks are highlighted at build time, so no highlighter ships to the browser.
 
 Each build also generates a preview image per post for link previews, and an RSS feed at `/rss.xml` with every post's title, link, date, description and tags.

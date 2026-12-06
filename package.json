@@ -16,6 +16,9 @@
     "@fontsource/inter": "^5.2.8",
     "@tailwindcss/vite": "^4.1.4",
     "react": "^19.0.0",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1",
+    "react-dnd-touch-backend": "^16.0.1",
     "react-dom": "^19.0.0",
     "react-router": "6.3.0",
     "react-router-dom": "6.3.0"
