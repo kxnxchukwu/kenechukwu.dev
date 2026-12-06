@@ -125,6 +125,15 @@ describe('readPosts', () => {
       if (tags !== undefined) expect(tags).toEqual(expect.any(Array));
     }
   });
+
+  it('reads MDX posts too, without the extension in the slug', async () => {
+    const posts = await readPosts(
+      path.resolve(__dirname, '../../src/content/writing')
+    );
+    expect(posts.map((post) => post.slug)).toContain(
+      'react-dnd-before-react-18'
+    );
+  });
 });
 
 describe('postCard', () => {
