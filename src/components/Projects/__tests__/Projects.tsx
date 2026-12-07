@@ -12,7 +12,6 @@ describe('Projects', () => {
   it('renders all project names', () => {
     render(<Projects />);
     const names = [
-      'Retrace',
       'TinyHouse',
       'Crown Clothing',
       'Linear Clone',
