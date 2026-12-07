@@ -91,6 +91,16 @@ export default function Home() {
           >
             eMatchi
           </a>
+          {' or draw something in '}
+          <a
+            aria-label="Retrace paint app"
+            href="https://retrace.kenechukwu.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-900 underline hover:text-neutral-500"
+          >
+            Retrace
+          </a>
           .
         </p>
 

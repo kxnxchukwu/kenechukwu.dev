@@ -63,6 +63,16 @@ describe('Home', () => {
     expect(ematchiLink).toHaveAttribute('target', '_blank');
   });
 
+  it('renders an external link to Retrace', () => {
+    renderHome();
+    const retraceLink = screen.getByRole('link', { name: /retrace/i });
+    expect(retraceLink).toHaveAttribute(
+      'href',
+      'https://retrace.kenechukwu.dev/'
+    );
+    expect(retraceLink).toHaveAttribute('target', '_blank');
+  });
+
   it('does not show social icons by default', () => {
     renderHome();
     expect(
